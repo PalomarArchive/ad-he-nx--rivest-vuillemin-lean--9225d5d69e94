@@ -1,0 +1,117 @@
+version: v0.4
+project:
+  name: A counterexample to the Rivest–Vuillemin conjecture on monotone Boolean functions
+  description: There is a nonconstant monotone Boolean function on m bits, invariant under a transitive
+    group of coordinate permutations, that can be evaluated after at most m − 1 queries in the
+    worst case. Iterated composition gives a fixed ε > 0 and functions on n = mʲ bits with decision-tree
+    depth at most n^(1 − ε) for every j ≥ 1.
+  authors:
+  - Adam Henriksson
+  responsible_maintainers:
+  - Adam Henriksson
+  license: CC-BY-4.0
+classification:
+  arxiv:
+  - cs.CC
+  - math.CO
+  msc2020:
+  - 68Q17
+  - 06E30
+sources:
+- title: A counterexample to the Rivest–Vuillemin conjecture on monotone Boolean functions
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25618304
+  location: paper.pdf
+  type: paper
+  relationship: formalizes
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: Revised preprint, 25 December 2026.
+- title: A non-evasive monotone Boolean function with transitive symmetry
+  authors:
+  - Adam Henriksson
+  id: doi:10.5281/zenodo.25133622
+  location: https://zenodo.org/records/25133622
+  type: paper
+  relationship: background
+  author_endorsement: participated
+  license: CC-BY-4.0
+  note: First version, 12 December 2026.
+- title: On recognizing graph properties from adjacency matrices
+  authors:
+  - R. L. Rivest
+  - J. Vuillemin
+  type: paper
+  relationship: background
+  note: The conjecture and the prime-power case, reference 23.
+  id: doi:10.1016/0304-3975(76)90053-0
+  location: https://doi.org/10.1016/0304-3975(76)90053-0
+- title: Evasiveness through a circuit lens
+  authors:
+  - R. Kulkarni
+  type: paper
+  relationship: background
+  note: The iteration argument, reference 16.
+  id: doi:10.1145/2422436.2422454
+  location: https://doi.org/10.1145/2422436.2422454
+related_formalizations:
+- id: https://zenodo.org/records/25618304
+  relationship: adapts
+  note: The modular UP0693 proof for Lean 4.19.0 accompanying the revised paper is the source of
+    the Lean 4.35.0 development.
+status:
+  scope: Theorem 1, including the decision-tree bound for every positive power of m and the negation
+    of the monotone weakly symmetric evasiveness conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - GPT-6.3 Astra
+    framework: OpenAI
+    tool_setup: The manuscript credits GPT-6.3 Astra with assistance in the research, programs
+      and draft, and reports AI assistance with the formalization and revision.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  - method: agent
+    models:
+    - GPT-6
+    framework: OpenAI Codex
+    tool_setup: Lean 4.35.0 port, standalone statements, comparison targets, local checks and submission
+      documentation.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: not tracked
+  spend_usd: not tracked
+fidelity:
+  divergences: The argument establishes existence without evaluating m or proving a smallest possible
+    number of coordinates. Lemma 6 uses a decision-tree adversary argument by contradiction. The
+    separate conjecture for monotone graph properties remains open in this development.
+review:
+  status: self-assessed
+  notes: The Lean proof and the standalone statements compile on Lean 4.35.0. The axiom audit reports
+    only propext, Classical.choice and Quot.sound. The results have not been independently reviewed.
+alignment:
+  namespace: UP
+  statements:
+  - source: Theorem 1, including all positive powers of m
+    lean: UP.theorem_one
+    module: Solution
+    status: proved
+  - source: Theorem 1, the non-evasive example
+    lean: UP.UP0693_counterexample
+    module: Solution
+    status: proved
+  - source: Section 1, negation of the monotone conjecture
+    lean: UP.not_UP0693
+    module: Solution
+    status: proved
